@@ -1,0 +1,20 @@
+{
+  "name": "My Body — Персональний фітнес-помічник",
+  "short_name": "My Body",
+  "description": "Персональна 8-тижнева програма силових тренувань, детальна техніка вправ, таймер відпочинку та відстеження прогресу.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F6",
+  "theme_color": "#FAF8F6",
+  "lang": "uk",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
