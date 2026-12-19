@@ -16,9 +16,9 @@
   ];
 
   const EXPERIENCE = [
-    { id: 'beginner', title: 'Початковий рівень', sub: 'Знайомлюся з тренажерами та базовою технікою' },
-    { id: 'intermediate', title: 'Маю досвід у залі', sub: 'Знайома з вільними вагами й основними тренажерами' },
-    { id: 'advanced', title: 'Впевнений рівень', sub: 'Тренуюся регулярно й відстежую прогресію ваг' }
+    { id: 'beginner', title: 'Початковий рівень', sub: 'Освоюю тренажери та базову техніку' },
+    { id: 'intermediate', title: 'Маю досвід у залі', sub: 'Вже є досвід із вільними вагами й основними тренажерами' },
+    { id: 'advanced', title: 'Впевнений рівень', sub: 'Регулярні тренування й робота з прогресією ваг' }
   ];
 
   const PRIORITIES = [
@@ -292,8 +292,8 @@
 
         <div class="field">
           <label for="obHealth">Самопочуття, спина або коліна (необов’язково)</label>
-          <textarea id="obHealth" class="input" placeholder="Наприклад: іноді дискомфорт у попереку або колінах при глибоких присіданнях...">${draft.healthNote}</textarea>
-          <div class="text-xs faint mt-8" style="margin-top:4px;">Застосунок не встановлює діагнозів і не призначає лікування. При болю припиняй вправу.</div>
+          <textarea id="obHealth" class="input" placeholder="Наприклад: іноді дискомфорт у попереку або колінах при глибоких присіданнях">${draft.healthNote}</textarea>
+          <div class="text-xs faint mt-8" style="margin-top:4px;">Залиш поле порожнім, якщо немає особливих нюансів. Застосунок не встановлює діагнозів і не призначає лікування.</div>
         </div>
 
         <div class="field">
@@ -418,7 +418,7 @@
     overlay.querySelector('#obNextBtn')?.addEventListener('click', () => {
       syncTextFields(overlay);
       if (step === 1 && !draft.name.trim()) {
-        draft.name = 'Діана';
+        draft.name = 'Друже';
       }
       if (step < TOTAL_STEPS - 1) { step += 1; render(); }
     });
@@ -455,6 +455,9 @@
 
     overlay.querySelector('#obFinishBtn')?.addEventListener('click', () => {
       saveDraftToStore();
+      if (window.MyBodyProgram?.rebuildForProfile) {
+        window.MyBodyProgram.rebuildForProfile(Store.getState().profile);
+      }
       close();
       UI.toast('Персональний план збережено!');
       if (window.MyBodyApp?.switchTab) window.MyBodyApp.switchTab('home');
