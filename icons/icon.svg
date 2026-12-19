@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F6"/>
+      <stop offset="100%" stop-color="#F4DDE3"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C98298"/>
+      <stop offset="100%" stop-color="#733D51"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#E8BDC9" stroke-width="14"/>
+  <path d="M256 126 C296 126 322 154 322 192 C322 224 298 250 264 268 C312 284 342 322 342 368" fill="none" stroke="url(#accent)" stroke-width="26" stroke-linecap="round"/>
+  <path d="M256 126 C216 126 190 154 190 192 C190 224 214 250 248 268 C200 284 170 322 170 368" fill="none" stroke="url(#accent)" stroke-width="26" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="256" cy="126" r="18" fill="#733D51"/>
+  <text x="256" y="424" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="600" letter-spacing="4" fill="#733D51">MY BODY</text>
+</svg>
