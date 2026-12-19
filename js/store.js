@@ -47,9 +47,9 @@
         priorities: ['glutes', 'hamstrings', 'posture', 'core', 'arms'],
         preferences: ['no_calves', 'less_quads', 'back_care', 'knee_care', 'no_jumps'],
         durationPref: '60–90 хв',
-        goalNote: 'Рекомпозиція тіла, округлі сідниці, підтягнуті ноги, сильний кор і красива постава.',
+        goalNote: 'Рекомпозиція тіла, сила та гарна постава.',
         wishes: '',
-        healthNote: 'Іноді можливий дискомфорт у спині та колінах. Без встановлених діагнозів.',
+        healthNote: '',
         trainingDays: [1, 3, 5] // 1=Пн, 3=Ср, 5=Пт (JS weekday numbers 1..6, 0=Нд)
       },
       settings: {
