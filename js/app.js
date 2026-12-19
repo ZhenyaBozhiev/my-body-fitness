@@ -106,7 +106,7 @@
         <div class="hero-stats-row">
           ${UI.renderProgressRing(doneCount, totalCount)}
           <div style="flex:1;min-width:0;">
-            <span class="badge badge-rose mb-8" style="margin-bottom:6px;">${nextWorkout.phaseName.split(':')[0]}</span>
+            <span class="badge badge-rose mb-8" style="margin-bottom:6px;">${nextWorkout.phaseName.split(':')[0]} · ${nextWorkout.mode === 'upper_strength' ? 'Верх і сила' : nextWorkout.mode === 'balanced_fullbody' ? 'Баланс' : 'Акцент сідниці'}</span>
             <div class="fw-700" style="font-size:17px;line-height:1.25;">${nextWorkout.title}</div>
             <div class="text-xs muted mt-8" style="margin-top:5px;">
               Тренування ${nextWorkout.number} із 24 · ${UI.formatDateUK(nextDate)} · ${nextWorkout.duration}
@@ -823,6 +823,7 @@
         try {
           Store.importJSON(String(reader.result));
           applyTheme();
+          if (Program.rebuildForProfile) Program.rebuildForProfile(Store.getState().profile);
           UI.toast('Дані успішно відновлено');
           renderProfile();
         } catch (err) {
@@ -1300,6 +1301,9 @@
   /* ==================== BOOTSTRAP ==================== */
   function init() {
     applyTheme();
+    if (Program.rebuildForProfile) {
+      Program.rebuildForProfile(Store.getState().profile);
+    }
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
