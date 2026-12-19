@@ -94,8 +94,8 @@
       <div class="top-header">
         <div>
           <p class="eyebrow">${UI.formatDateUK(todayISO)} · Тиждень ${weekNum} із 8</p>
-          <h1 class="page-title">Привіт, ${state.profile.name}</h1>
-          <p class="page-subtitle">Фокус на сідниці, поставу та баланс тіла</p>
+          <h1 class="page-title">Привіт, ${state.profile.name || 'Діана'}</h1>
+          <p class="page-subtitle">${(state.profile.goalNote || 'Фокус на сідниці, поставу та баланс тіла').split('.')[0]}</p>
         </div>
         <span class="brand-pill">MY BODY</span>
       </div>
@@ -696,7 +696,10 @@
           <div class="field"><label>Вага (кг)</label><input id="profWeight" type="number" step="0.1" class="input" value="${p.weight}"></div>
         </div>
         <div class="field"><label>Тренувальні цілі</label><textarea id="profGoal" class="input">${p.goalNote}</textarea></div>
+        <div class="field"><label>Нотатки про самопочуття / обмеження</label><textarea id="profHealth" class="input">${p.healthNote || ''}</textarea></div>
+        <div class="field"><label>Побажання до тренувань</label><textarea id="profWishes" class="input" placeholder="Твої індивідуальні побажання...">${p.wishes || ''}</textarea></div>
         <button class="btn btn-primary btn-full" id="saveProfBtn">Зберегти дані</button>
+        <button class="btn btn-soft btn-full btn-sm mt-8" id="rerunOnboardingBtn">Пройти стартове опитування знову</button>
       </div>
 
       <div class="card mb-12">
@@ -759,9 +762,15 @@
       p.height = Number(el.querySelector('#profHeight').value) || 160;
       p.weight = Number(el.querySelector('#profWeight').value) || 52;
       p.goalNote = el.querySelector('#profGoal').value.trim();
+      p.healthNote = el.querySelector('#profHealth').value.trim();
+      p.wishes = el.querySelector('#profWishes').value.trim();
       s.defaultRestSeconds = Math.max(15, Number(el.querySelector('#defaultRestInput').value) || 90);
       Store.saveState();
       UI.toast('Профіль оновлено');
+    });
+
+    el.querySelector('#rerunOnboardingBtn')?.addEventListener('click', () => {
+      if (window.MyBodyOnboarding) window.MyBodyOnboarding.open(0);
     });
 
     el.querySelectorAll('[data-train-day]').forEach((btn) => {
@@ -829,6 +838,7 @@
         applyTheme();
         UI.toast('Дані скинуто');
         switchTab('home');
+        if (window.MyBodyOnboarding) window.MyBodyOnboarding.open(0);
       }
     });
   }
@@ -1311,10 +1321,16 @@
     }
 
     renderHome();
+
+    // Open onboarding wizard automatically for new users
+    if (!Store.getState().onboardingCompleted && window.MyBodyOnboarding) {
+      window.MyBodyOnboarding.open(0);
+    }
   }
 
   window.MyBodyApp = {
     switchTab,
+    applyTheme,
     refreshLibrary: renderExercises
   };
 
