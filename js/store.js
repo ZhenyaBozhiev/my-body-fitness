@@ -34,14 +34,21 @@
 
   function defaultState() {
     return {
-      version: 1,
+      version: 2,
+      onboardingCompleted: false,
       profile: {
-        name: 'Діана',
+        name: '',
         gender: 'Жіноча',
         age: 20,
         height: 160,
         weight: 52,
+        experience: 'intermediate', // beginner | intermediate | advanced
+        mainGoal: 'recomp', // recomp | glutes | strength | fatloss
+        priorities: ['glutes', 'hamstrings', 'posture', 'core', 'arms'],
+        preferences: ['no_calves', 'less_quads', 'back_care', 'knee_care', 'no_jumps'],
+        durationPref: '60–90 хв',
         goalNote: 'Рекомпозиція тіла, округлі сідниці, підтягнуті ноги, сильний кор і красива постава.',
+        wishes: '',
         healthNote: 'Іноді можливий дискомфорт у спині та колінах. Без встановлених діагнозів.',
         trainingDays: [1, 3, 5] // 1=Пн, 3=Ср, 5=Пт (JS weekday numbers 1..6, 0=Нд)
       },
